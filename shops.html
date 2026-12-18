@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="core.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="description" content="تسوق من أفضل المتاجر القريبة منك مع Blink">
+    <title>Blink | المتاجر والتسوق</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shops.css?v=2">
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* قيم style.css الفعلية، محصورة في عناصر التنقل */
+.blink-nav{--s:#FFF;--m:#F3F4F6;--b:#F9FAFB;--t:#111827;--t2:#6B7280;--l:#E5E7EB;--p:#059669;--ps:#ECFDF5;--hb:#F0F8F4;--hl:#E2EEE7;--hi:#263B30;--hp:rgba(21,155,112,.10)}
+[data-theme="dark"] .blink-nav,.blink-nav[data-theme="dark"]{--s:#1F2937;--m:#374151;--b:#111827;--t:#F9FAFB;--t2:#9CA3AF;--l:#374151;--p:#10B981;--ps:rgba(16,185,129,.1);--hb:#1F2937;--hl:#374151;--hi:#F9FAFB;--hp:#374151}
+.blink-nav :is(.app-header,.side-drawer,.bottom-nav-bar,#settingsModal),.blink-nav :is(.app-header,.side-drawer,.bottom-nav-bar,#settingsModal) *{font-family:'Inter','Cairo',system-ui,sans-serif;line-height:1.4}
+.blink-nav :is(.app-header,.side-drawer,.bottom-nav-bar,#settingsModal) svg.lucide{width:20px;height:20px;stroke-width:1.8;flex-shrink:0}
+
+.blink-nav .app-header{position:relative;z-index:100;max-width:480px;margin:0 auto;background:var(--hb);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 12px;border:0;border-bottom:1px solid var(--hl);border-radius:0;box-shadow:none}
+.blink-nav .header-top-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:75px;margin-bottom:12px}
+.blink-nav .icon-btn-header{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--hi);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.blink-nav .icon-btn-header:active{background:var(--hp);transform:scale(.95)}
+.blink-nav .header-actions-right{grid-column:3;justify-self:end}
+
+.blink-nav .app-header .location-bar{display:flex;align-items:center;gap:10px;width:100%;min-height:0;padding:8px 12px;margin-bottom:8px;background:var(--b);border:1px solid var(--l);border-radius:12px;color:var(--t);text-decoration:none;text-align:start}
+.blink-nav .app-header .loc-icon{width:18px!important;height:18px!important;color:var(--p)}
+.blink-nav .app-header .location-bar-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.blink-nav .location-bar-text small{font-size:11px;font-weight:500;color:var(--t2);opacity:1}
+.blink-nav .location-bar-text strong{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}
+.blink-nav .app-header .location-caret{width:16px!important;height:16px!important;color:var(--t2);opacity:1}
+.blink-nav .app-header .search-input-wrapper{position:relative;display:flex;align-items:center;gap:0;height:46px;min-height:0;padding:0;padding-inline:12px 4px;background:var(--b);border:1px solid var(--l);border-radius:12px;box-shadow:none}
+.blink-nav .app-header .search-input-wrapper:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ps);background:var(--s);outline:0}
+.blink-nav .app-header .search-icon{width:18px!important;height:18px!important;color:var(--t2)}
+.blink-nav .app-header .main-search-input{flex:1;min-width:0;padding:0 10px;border:0;outline:0;background:transparent;color:var(--t);font-size:16px;font-weight:500}
+.blink-nav .app-header .filter-action-btn{width:38px;height:38px;flex-shrink:0;border:0;border-radius:8px;background:var(--m);color:var(--t);display:flex;align-items:center;justify-content:center}
+.blink-nav .app-header .filter-action-btn svg{width:18px!important;height:18px!important}
+
+.blink-nav .bottom-nav-bar{position:fixed;bottom:0;left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:480px;height:calc(60px + env(safe-area-inset-bottom,0px));padding:0 8px env(safe-area-inset-bottom,0px);background:var(--s);border:0;border-top:1px solid var(--l);border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;justify-content:space-around;align-items:center;z-index:1000}
+.blink-nav .nav-bar-item{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--t2);text-decoration:none;font-size:11px;font-weight:600}
+.blink-nav .nav-bar-item svg.lucide{width:22px!important;height:22px!important}
+.blink-nav .cart-icon-container{position:relative}
+.blink-nav .cart-badge-counter{position:absolute;top:-4px;right:auto;inset-inline-end:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#EF4444;color:#fff;font-size:10px;font-weight:800;align-items:center;justify-content:center}
+
+.blink-nav .drawer-overlay{position:fixed;inset:0;background:rgba(17,24,39,.5);backdrop-filter:none;-webkit-backdrop-filter:none;z-index:4000}
+.blink-nav .side-drawer{position:fixed;top:0;bottom:0;left:0;right:auto;width:80%;max-width:320px;display:flex;flex-direction:column;overflow:hidden;background:var(--s);color:var(--t);box-shadow:none;z-index:4001;transform:translateX(-100%);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s}
+[dir="rtl"] .blink-nav .side-drawer{left:auto;right:0;transform:translateX(100%)}
+.blink-nav .side-drawer.open,[dir] .blink-nav .side-drawer.open{transform:translateX(0);visibility:visible}
+.blink-nav .drawer-header{min-height:0;padding:24px 20px;background:var(--s);border-bottom:1px solid var(--l);display:flex;justify-content:space-between;align-items:center}
+.blink-nav .drawer-brand-area{display:block;padding:0}
+.blink-nav .drawer-brand-area h3{font-size:18px;font-weight:800;color:var(--t)}
+.blink-nav .drawer-brand-area p{font-size:12px;font-weight:400;color:var(--t2);margin:0}
+.blink-nav .drawer-close-btn{width:32px;height:32px;border:0;border-radius:50%;background:var(--b);color:var(--t);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.blink-nav .drawer-close-btn svg.lucide{width:18px;height:18px}
+.blink-nav .drawer-menu-list{padding:16px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.blink-nav .drawer-item{display:flex;align-items:center;gap:12px;width:auto;min-height:0;padding:12px 16px;border-radius:8px;background:transparent;color:var(--t2);text-decoration:none;font-size:14px;font-weight:600}
+.blink-nav .drawer-item span{flex:0 1 auto}
+.blink-nav .drawer-item.active,.blink-nav .drawer-item:hover{background:var(--ps);color:var(--p)}
+.blink-nav .drawer-divider{width:auto;height:1px;flex-shrink:0;background:var(--l);margin:8px 0}
+
+.blink-nav #settingsModal{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(17,24,39,.5);backdrop-filter:none;z-index:3000}
+.blink-nav #settingsModal.hidden{display:none}
+.blink-nav #settingsModal .modal-card-sheet{width:100%;max-width:480px;padding:24px 20px calc(32px + env(safe-area-inset-bottom,0px));background:var(--s);color:var(--t);border-radius:16px 16px 0 0}
+.blink-nav #settingsModal .modal-sheet-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding:0;border:0}
+.blink-nav #settingsModal h3{font-size:18px;font-weight:800}
+.blink-nav #settingsModal .close-sheet-btn{width:32px;height:32px;border:0;border-radius:50%;background:var(--b);color:var(--t);display:flex;align-items:center;justify-content:center}
+.blink-nav #settingsModal .setting-option-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--l);color:var(--t);text-decoration:none;font-size:14px;font-weight:600}
+.blink-nav #settingsModal .opt-label{display:flex;align-items:center;gap:12px}
+.blink-nav #settingsModal .opt-label svg{color:var(--p)}
+[dir="rtl"] .blink-nav #settingsModal .chev{transform:scaleX(-1)}
+
+    </style>
+</head>
+<body>
+        <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-top-row">
+            <button class="icon-btn-header" id="menuToggleBtn" aria-label="القائمة">
+                <i data-lucide="menu"></i>
+            </button>
+            <a href="profile.html" class="header-profile-link">
+                <img id="userProfileImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="حسابي" class="user-avatar-img">
+            </a>
+        </div>
+        
+        <!-- Deliver to : نفس نظام index.html (addresses.html هي المرجع الوحيد) -->
+        <a href="addresses.html" class="location-bar" id="locationBar">
+            <div class="loc-icon-wrap"><i data-lucide="map-pin"></i></div>
+            <div class="location-bar-text">
+                <small>التوصيل إلى</small>
+                <strong id="locationText">اختر عنوانك...</strong>
+            </div>
+            <i data-lucide="chevron-down" class="loc-caret"></i>
+        </a>
+        
+        <div class="search-container-box">
+            <div class="search-input-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="search" id="shopSearchInput" class="main-search-input" placeholder="ابحث عن متجر أو منتج..." autocomplete="off" enterkeyhint="search">
+                <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="مسح البحث"><i data-lucide="x"></i></button>
+            </div>
+            <button class="filter-action-btn" id="openFilterBtn" aria-label="الفلترة">
+                <i data-lucide="sliders-horizontal"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT -->
+    <main class="shops-container">
+        <div id="shopsListView">
+            <!-- Page Title -->
+            <section class="section-title-box">
+                <div class="section-title-content">
+                    <h1>اكتشف المتاجر</h1>
+                    <p>كل ما تحتاجه، في مكان واحد.</p>
+                </div>
+            </section>
+            
+                <!-- Categories -->
+            <!-- Section switch: Shops / Para & Beauty -->
+<section class="categories-section">
+    <div class="categories-scroll-row" id="sectionSwitchRow">
+        <button type="button" class="cat-pill active" data-section="shops">
+            <i data-lucide="store"></i>
+            <span>المتاجر</span>
+        </button>
+        <button type="button" class="cat-pill" data-section="para">
+            <i data-lucide="spray-can"></i>
+            <span>عناية وجمال</span>
+        </button>
+    </div>
+</section>
+
+<section class="categories-section" id="shopCategoriesSection">
+                <div class="categories-scroll-row">
+                    <button class="cat-pill active" data-category="all">
+                        <i data-lucide="layout-grid"></i>
+                        <span>الكل</span>
+                    </button>
+                    <button class="cat-pill" data-category="fashion">
+                        <i data-lucide="shirt"></i>
+                        <span>أزياء</span>
+                    </button>
+                    <button class="cat-pill" data-category="electronics">
+                        <i data-lucide="laptop"></i>
+                        <span>إلكترونيات</span>
+                    </button>
+                    <button class="cat-pill" data-category="perfume">
+                        <i data-lucide="spray-can"></i>
+                        <span>عطور</span>
+                    </button>
+                    <button class="cat-pill" data-category="accessories">
+                        <i data-lucide="gem"></i>
+                        <span>إكسسوارات</span>
+                    </button>
+                    <button class="cat-pill" data-category="home">
+                        <i data-lucide="house"></i>
+                        <span>منزل</span>
+                    </button>
+                    <button class="cat-pill" data-category="sports">
+                        <i data-lucide="dumbbell"></i>
+                        <span>رياضة</span>
+                    </button>
+                    <button class="cat-pill" data-category="gifts">
+                        <i data-lucide="gift"></i>
+                        <span>هدايا</span>
+                    </button>
+                </div>
+            </section>
+            <!-- Shops Section -->
+            <section class="shops-section">
+                <div class="section-header">
+                    <h3 id="shopsSectionTitle">المتاجر المميزة</h3>
+                </div>
+                
+                <div id="shopsGridContainer" class="shops-grid" aria-live="polite" aria-busy="true">
+                    <!-- سيتم حقن بطاقات المتاجر هنا بواسطة JS -->
+                    <div class="loading-box">
+                        <i class="spinner-icon" data-lucide="loader-2"></i>
+                        <p>جاري جلب المتاجر...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Store Details View (مخفي افتراضياً) -->
+        <div id="storeDetailsView" class="hidden-view">
+            <button onclick="window.location.href='shops.html'" class="back-btn">
+                <i data-lucide="arrow-right"></i>
+                العودة للمتاجر
+            </button>
+            <div id="storeHeroContainer" class="store-hero"></div>
+            <div class="section-header store-products-heading">
+                <h3 class="section-title-small">منتجات المتجر</h3>
+            </div>
+            <div id="storeProductsGrid" class="products-grid"></div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav-bar"><span class="cart-badge-counter" id="cartBadgeCount" style="display:none;">0</span></nav>
+    <div class="drawer-overlay hidden" id="drawerOverlay"></div>
+    <aside class="side-drawer" id="sideDrawer"></aside>
+
+    <div class="modal-overlay-backdrop hidden" id="filterModal">
+        <div class="modal-card-sheet">
+            <div class="modal-sheet-header">
+                <div>
+                    <h3>خيارات الفلترة</h3>
+                    <p>خصص نتائج المتاجر</p>
+                </div>
+                <button type="button" class="close-sheet-btn" id="closeFilterModal" aria-label="إغلاق"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-sheet-body" id="filterModalBody"></div>
+        </div>
+    </div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+
+    <script>
+/* Blink — Navigation المشترك (منقول من index.html)
+   ضعه كسكربت عادي قبل shops.js / food.js */
+(() => {
+  const $ = id => document.getElementById(id);
+  const header = document.querySelector(".app-header, header.header");
+  const drawer = $("sideDrawer"), overlay = $("drawerOverlay"), menu = $("menuToggleBtn");
+  if (!header || !drawer || !overlay || !menu) return;
+
+  const ar = document.documentElement.lang === "ar";
+  const T = (key, a, f) => `<span data-i18n="${key}">${ar ? a : f}</span>`;
+  const I = (name, cls = "") => `<i data-lucide="${name}" class="${cls}"></i>`;
+  document.body.classList.add("blink-nav");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#FFFFFF");
+
+  /* Header: القائمة + الشعار + الإعدادات */
+  header.classList.add("app-header");
+  const row = header.firstElementChild;
+  row.classList.add("header-top-row");
+  const park = document.createElement("div"); // عناصر تبقى لأن JS الصفحة قد يعتمد عليها
+  park.className = "hidden";
+  park.append(...[...row.children].filter(el => el !== menu));
+  document.body.append(park);
+  menu.className = "icon-btn-header";
+  menu.innerHTML = I("menu");
+  row.insertAdjacentHTML("beforeend",
+    `<div class="header-actions-right"><button type="button" class="icon-btn-header" id="settingsBtn" aria-label="${ar ? "الإعدادات" : "Paramètres"}">${I("settings")}</button></div>`);
+
+  /* الموقع والبحث: نفس العناصر والمعرّفات، بشكل index فقط */
+  const q = s => header.querySelector(s);
+  const swap = (sel, name, cls) => { const el = q(sel); if (el) el.outerHTML = I(name, cls); };
+  q(".location-bar, .location-btn")?.classList.add("location-bar");
+  q(".loc-text")?.classList.add("location-bar-text");
+  q(".loc-caret")?.classList.add("location-caret");
+  swap(".location-icon", "map-pin", "loc-icon");
+  swap("i.fa-chevron-down", "chevron-down", "location-caret");
+  swap("i.fa-magnifying-glass", "search", "search-icon");
+  q(".search-ico")?.classList.add("search-icon");
+  q(".search-box")?.classList.add("search-input-wrapper");
+  q(".search-input-wrapper input")?.classList.add("main-search-input");
+  q(".search-go")?.classList.add("filter-action-btn");
+  if ($("openFilterBtn")) $("openFilterBtn").innerHTML = I("sliders-horizontal");
+  if ($("clearSearchBtn")) $("clearSearchBtn").innerHTML = I("x");
+
+  /* الشريط السفلي */
+  const bar = document.querySelector(".bottom-nav-bar");
+  if (bar) {
+    const badge = $("cartBadgeCount");
+    const item = (href, icon, key, a, f) => `<a href="${href}" class="nav-bar-item">${I(icon)}${T(key, a, f)}</a>`;
+    bar.innerHTML = item("index.html", "house", "nav_home", "الرئيسية", "Accueil") +
+      item("search.html", "compass", "nav_explore", "استكشاف", "Explorer") +
+      `<a href="cart.html" class="nav-bar-item cart-highlight-item"><div class="cart-icon-container">${I("shopping-bag")}</div>${T("nav_cart", "السلة", "Panier")}</a>` +
+      item("profile.html", "circle-user", "nav_profile", "حسابي", "Profil");
+    if (badge) bar.querySelector(".cart-icon-container").append(badge);
+  }
+
+  /* القائمة الجانبية: نفس ترتيب وأيقونات وروابط index */
+  const link = (href, icon, key, a, f) => `<a href="${href}" class="drawer-item">${I(icon)} ${T(key, a, f)}</a>`;
+  const line = '<div class="drawer-divider"></div>';
+  drawer.innerHTML = `<div class="drawer-header"><div class="drawer-brand-area">
+      <h3 data-i18n="our_services">${ar ? "خدماتنا" : "Nos Services"}</h3><p>Navigation rapide</p></div>
+      <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="${ar ? "إغلاق" : "Fermer"}">${I("x")}</button></div>
+    <nav class="drawer-menu-list">` +
+    link("index.html", "house", "nav_home", "الرئيسية", "Accueil") + line +
+    link("food.html?category=all", "utensils", "cat_food", "المطاعم والطعام", "Food") +
+    link("groceries.html", "shopping-basket", "cat_groceries", "البقالة", "Groceries") +
+    link("shops.html", "store", "cat_shops", "المتاجر", "Shops") +
+    link("food.html?category=package", "package", "cat_package", "الطرود", "Package") +
+    link("shops.html?category=para", "spray-can", "s_para", "عناية وجمال", "Para & Beauté") +
+    `<a href="shops.html?category=extra" class="drawer-item">${I("flower-2")} <span>Fleurs & Extra</span></a>` + line +
+    link("search.html", "compass", "nav_explore", "استكشاف", "Explorer") + "</nav>";
+
+  /* الإعدادات (اللغة والوضع الليلي يحتاجان script.js الخاص بـ index) */
+  const opt = (href, icon, key, a, f) =>
+    `<a class="setting-option-row" href="${href}"><div class="opt-label">${I(icon)} ${T(key, a, f)}</div>${I("chevron-right", "chev")}</a>`;
+  document.body.insertAdjacentHTML("beforeend",
+    `<div class="modal-overlay-backdrop hidden" id="settingsModal"><div class="modal-card-sheet">
+      <div class="modal-sheet-header"><h3 data-i18n="settings_title">${ar ? "الإعدادات" : "Paramètres"}</h3>
+      <button type="button" class="close-sheet-btn" id="closeSettingsModal" aria-label="${ar ? "إغلاق" : "Fermer"}">${I("x")}</button></div>
+      ${opt("profile.html", "user-cog", "profile_mgmt", "الملف الشخصي", "Profil")}
+      ${opt("rewards.html", "award", "loyalty_points", "النقاط", "Points")}
+    </div></div>`);
+  const modal = $("settingsModal");
+
+  /* Active state */
+  const info = url => { const u = new URL(url, location.href); return [u.pathname.split("/").pop() || "index.html", u.searchParams.get("category")]; };
+  function markActive() {
+    const [page, cat] = info(location.href);
+    const same = [...drawer.querySelectorAll(".drawer-item")].filter(a => info(a.href)[0] === page);
+    const target = same.find(a => info(a.href)[1] === cat) || same.find(a => [null, "all"].includes(info(a.href)[1]));
+    drawer.querySelectorAll(".drawer-item").forEach(a => a.classList.toggle("active", a === target));
+  }
+  markActive();
+
+  /* مرحلة capture + stopPropagation: لا يتعارض مع أي مستمع قديم في JS الصفحة */
+  const setDrawer = on => { drawer.classList.toggle("open", on); overlay.classList.toggle("hidden", !on); };
+  document.addEventListener("click", e => {
+    const hit = s => e.target.closest(s);
+    let act;
+    if (hit("#menuToggleBtn")) act = () => { markActive(); setDrawer(true); };
+    else if (hit("#closeDrawerBtn, #drawerOverlay")) act = () => setDrawer(false);
+    else if (hit("#settingsBtn")) act = () => modal.classList.remove("hidden");
+    else if (hit("#closeSettingsModal") || e.target === modal) act = () => modal.classList.add("hidden");
+    if (act) { e.stopPropagation(); e.preventDefault(); act(); }
+  }, true);
+
+  const icons = () => window.lucide?.createIcons();
+  if (window.lucide) icons();
+  else {
+    const s = document.createElement("script");
+    s.src = "https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js";
+    s.onload = icons;
+    document.head.append(s);
+  }
+})();
+
+    </script>
+<script type="module" src="shops.js?v=9"></script>
+</body>
+</html>
